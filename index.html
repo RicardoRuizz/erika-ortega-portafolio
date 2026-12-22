@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/style.css?v=card21">
+<link rel="stylesheet" href="./assets/css/style.css?v=anim23">
 </head>
 <body>
 
@@ -57,6 +57,10 @@
       </div>
     </div>
   </section>
+
+
+  <!-- Marquesina de especialidades -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>SEO ✦ Copywriter ✦ UX Writing ✦ Relaciones Públicas ✦ Cartón político ✦ Emailing ✦ Contenidos ✦ SEO ✦ Copywriter ✦ UX Writing ✦ Relaciones Públicas ✦ Cartón político ✦ Emailing ✦ Contenidos ✦ </span><span>SEO ✦ Copywriter ✦ UX Writing ✦ Relaciones Públicas ✦ Cartón político ✦ Emailing ✦ Contenidos ✦ SEO ✦ Copywriter ✦ UX Writing ✦ Relaciones Públicas ✦ Cartón político ✦ Emailing ✦ Contenidos ✦ </span></div></div>
 
   <!-- PERFIL -->
   <section id="perfil">
@@ -396,6 +400,32 @@
 
   update();
   startAuto();
+
+
+  // ===== Acordeón de perfil (solo escritorio): auto-avanza como paneles =====
+  const bentoCards = [...document.querySelectorAll(".bento .card")];
+  const bentoWide = window.matchMedia("(min-width: 901px)");
+  let bentoIndex = 0, bentoTimer = null;
+  function activateCard(i) {
+    bentoIndex = i;
+    bentoCards.forEach((c, j) => c.classList.toggle("active", j === i));
+  }
+  function startBento() {
+    if (!bentoWide.matches || reduceMotion || bentoTimer) return;
+    bentoTimer = setInterval(() => activateCard((bentoIndex + 1) % bentoCards.length), 4000);
+  }
+  function pauseBento() { clearInterval(bentoTimer); bentoTimer = null; }
+  bentoCards.forEach((c, i) => {
+    c.tabIndex = 0;
+    c.addEventListener("click", () => { activateCard(i); pauseBento(); });
+    c.addEventListener("mouseenter", () => { if (bentoWide.matches) { activateCard(i); pauseBento(); } });
+    c.addEventListener("focus", () => { if (bentoWide.matches) { activateCard(i); pauseBento(); } });
+  });
+  const bentoEl = document.querySelector(".bento");
+  if (bentoEl) bentoEl.addEventListener("mouseleave", startBento);
+  bentoWide.addEventListener("change", () => { pauseBento(); startBento(); });
+  activateCard(0);
+  startBento();
 
   // ===== Lightbox =====
   const lb = document.getElementById("lightbox");
