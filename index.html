@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/style.css?v=anim25">
+<link rel="stylesheet" href="./assets/css/style.css?v=anim26">
 </head>
 <body>
 
@@ -403,7 +403,7 @@
 
 
   // ===== Acordeón de perfil (solo escritorio): auto-avanza como paneles =====
-  const bentoCards = [...document.querySelectorAll(".bento .card")];
+  const bentoCards = [...document.querySelectorAll("#perfil .bento .card")];
   const bentoWide = window.matchMedia("(min-width: 901px)");
   let bentoIndex = 0, bentoTimer = null;
   function activateCard(i) {
@@ -421,7 +421,7 @@
     c.addEventListener("mouseenter", () => { if (bentoWide.matches) { activateCard(i); pauseBento(); } });
     c.addEventListener("focus", () => { if (bentoWide.matches) { activateCard(i); pauseBento(); } });
   });
-  const bentoEl = document.querySelector(".bento");
+  const bentoEl = document.querySelector("#perfil .bento");
   if (bentoEl) bentoEl.addEventListener("mouseleave", startBento);
   bentoWide.addEventListener("change", () => { pauseBento(); startBento(); });
   activateCard(0);
