@@ -212,14 +212,14 @@ h1 {
 
 /* Acordeón de perfil en escritorio: panel activo ancho, resto en tiras */
 @media (min-width: 901px) {
-  .bento { display: flex; height: 320px; }
-  .bento .card { flex: 1 1 0; overflow: hidden; cursor: pointer; min-width: 0;
-    transition: flex 0.8s var(--ease), border-color 0.4s, opacity 0.9s var(--ease), transform 0.9s var(--ease); }
-  .bento .card.active { flex: 3.4 1 0; border-color: rgba(236, 72, 153, 0.55);
+  .bento { display: flex; height: 370px; }
+  .bento .card { flex-grow: 1; flex-shrink: 1; flex-basis: 0; overflow: hidden; cursor: pointer; min-width: 0;
+    transition: flex-grow 0.8s var(--ease), border-color 0.4s, opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+  .bento .card.active { flex-grow: 3.4; border-color: rgba(236, 72, 153, 0.55);
     background: linear-gradient(150deg, rgba(37,99,235,0.16), rgba(124,58,237,0.16) 55%, rgba(219,39,119,0.14)), var(--surface); }
-  .bento .card p { opacity: 0; transform: translateY(12px); transition: opacity 0.5s var(--ease) 0.15s, transform 0.5s var(--ease) 0.15s; max-width: 44ch; }
+  .bento .card p { opacity: 0; transform: translateY(12px); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); max-width: 44ch; }
   .bento .card.active p { opacity: 1; transform: none; }
-  .bento .card:not(.active) h3 { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; margin: 0; }
+  .bento .card:not(.active) h3 { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; margin: 0; font-size: 0.95rem; }
   .bento .card:hover { transform: none; }
 }
 
