@@ -135,6 +135,10 @@
     font-family: var(--display); font-weight: 800;
     font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em;
   }
+  .name-line { display: block; }
+  .name-grad {
+    background: var(--grad-main); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .lead { margin-top: 1.2rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 36ch; }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
 
@@ -409,8 +413,8 @@
   <section id="inicio" class="hero">
     <div class="wrap">
       <div class="reveal-hero">
-        <span class="pill">Copy SEO · UX Writing · RP · Cartonista</span>
-        <h1>Erika Teresa Ortega Estrada</h1>
+        <span class="pill">Especialista en SEO • Copywriter • UX • RP • Cartonista</span>
+        <h1><span class="name-line">Erika Teresa</span><span class="name-line name-grad">Ortega Estrada</span></h1>
         <p class="lead">Estrategia, claridad y creatividad para contenidos que conectan, informan o venden.</p>
         <div class="hero-ctas">
           <a href="#cartonista" class="btn btn-primary">Ver cartones</a>
