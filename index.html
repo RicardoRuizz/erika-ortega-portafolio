@@ -29,7 +29,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body {
     font-family: var(--body);
     background: var(--bg);
@@ -110,7 +110,7 @@
   .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
 
   /* Hero */
-  .hero { display: flex; align-items: center; padding-top: clamp(3rem, 8vw, 5rem); }
+  .hero { display: flex; align-items: center; padding-top: clamp(6.5rem, 12vw, 8rem); }
   .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
   .pill {
     display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px;
@@ -322,6 +322,45 @@
     .slide { flex-basis: 84%; }
   }
 
+
+  /* Responsive: ajustes finos */
+  @media (max-width: 900px) {
+    .nav-links { gap: 1.1rem; }
+    .nav-links a { font-size: 0.9rem; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 2rem); }
+    section { padding: 3.5rem 0; }
+    .hero { padding-top: 6rem; }
+    h1 { font-size: clamp(2.1rem, 11vw, 2.8rem); }
+    .pill { font-size: 0.8rem; line-height: 1.4; }
+    .lead { font-size: 1.02rem; }
+    .hero-ctas .btn { flex: 1 1 100%; }
+    .portrait { width: min(300px, 78vw); }
+    .section-sub { margin-bottom: 1.8rem; }
+    .card { padding: 1.25rem; }
+    .filters { gap: 0.4rem; margin-bottom: 1.8rem; }
+    .filter { padding: 0.45rem 0.85rem; font-size: 0.86rem; }
+    .timeline { padding-left: 1.15rem; }
+    .job { padding: 1rem 1.1rem; }
+    .job::before { left: calc(-1.15rem - 6px); }
+    .job-head { flex-direction: column; gap: 0.15rem; }
+    .carousel-inner { padding: 0.9rem; }
+    .slide { flex-basis: 88%; }
+    .carousel-controls { justify-content: center; gap: 0.4rem 0.8rem; }
+    .dot-btn { width: 36px; }
+    .contact-links .btn { flex: 1 1 100%; overflow-wrap: anywhere; }
+    .lightbox { padding: 1rem; }
+    .lightbox .fallback-big { height: 60vh; }
+    footer .wrap { flex-direction: column; align-items: center; text-align: center; }
+  }
+  @media (max-width: 400px) {
+    .logo { font-size: 1.05rem; }
+    .slide { flex-basis: 92%; }
+    .arrow { width: 40px; height: 40px; }
+    .counter { width: 100%; text-align: center; order: 3; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .on-scroll, .reveal-hero > *, .hero-visual { opacity: 1; transform: none; }
@@ -333,6 +372,20 @@
 
 <div class="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo">Erika Ortega<span class="dot">.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#cartonista">Cartonista</a></li>
+      <li><a href="#formacion">Formación</a></li>
+      <li><a href="#contacto" class="btn-nav">Escríbeme</a></li>
+    </ul>
+  </div>
+</header>
 
 
 <main>
@@ -717,11 +770,35 @@
   const portraitImg = document.getElementById("portraitImg");
   portraitImg.addEventListener("error", () => portrait.classList.add("show-fallback"));
 
-  // ===== Progreso de lectura =====
+  // ===== Menú móvil =====
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  menuToggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.textContent = open ? "×" : "☰";
+    menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  });
+  navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  }));
+
+  // ===== Progreso de lectura y sección activa =====
   const progress = document.getElementById("progress");
+  const sectionLinks = [...document.querySelectorAll(".nav-links a[href^='#']")].filter(a => !a.classList.contains("btn-nav"));
+  const sections = sectionLinks.map(a => document.querySelector(a.getAttribute("href")));
+  const contactLink = document.querySelector(".btn-nav");
+  const allLinks = [...sectionLinks, contactLink];
+  const allSections = [...sections, document.getElementById("contacto")];
+
   function onScroll() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    let current = -1;
+    allSections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.4) current = i; });
+    allLinks.forEach((a, i) => a.classList.toggle("active", i === current));
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
