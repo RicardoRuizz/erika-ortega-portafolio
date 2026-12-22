@@ -104,9 +104,9 @@
     transition: transform 0.5s var(--ease);
   }
   .nav-links a.active::after { transform: scaleX(1); }
-  .btn-nav {
+  .nav-links a.btn-nav {
     padding: 0.5rem 1.1rem; border-radius: 999px; background: var(--grad-main);
-    color: #FFFFFF !important; font-weight: 600;
+    color: #FFFFFF !important; font-weight: 600; white-space: nowrap;
   }
   .btn-nav::after { display: none !important; }
   .menu-toggle {
@@ -135,9 +135,9 @@
   }
   h1 {
     font-family: var(--display); font-weight: 800;
-    font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em;
+    font-size: clamp(2.4rem, 4.6vw, 3.3rem); line-height: 1.05; letter-spacing: -0.02em;
   }
-  .name-line { display: block; }
+  .name-line { display: block; white-space: nowrap; }
   .name-grad {
     background: var(--grad-main); -webkit-background-clip: text; background-clip: text; color: transparent;
   }
