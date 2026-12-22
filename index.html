@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/style.css?v=anim24">
+<link rel="stylesheet" href="./assets/css/style.css?v=anim25">
 </head>
 <body>
 
@@ -408,7 +408,7 @@
   let bentoIndex = 0, bentoTimer = null;
   function activateCard(i) {
     bentoIndex = i;
-    bentoCards.forEach((c, j) => c.classList.toggle("active", j === i));
+    bentoCards.forEach((c, j) => c.classList.toggle("panel-active", j === i));
   }
   function startBento() {
     if (!bentoWide.matches || reduceMotion || bentoTimer) return;
