@@ -29,13 +29,14 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: clip; }
   body {
     font-family: var(--body);
     background: var(--bg);
     color: var(--text);
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
   img { max-width: 100%; display: block; }
   a { color: inherit; }
@@ -43,7 +44,7 @@
 
   /* Fondo con manchas de luz */
   .mesh {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: clip;
   }
   .mesh span {
     position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.22;
@@ -55,13 +56,13 @@
 
   /* Orbe de gradiente inspirado en el fondo de pantalla */
   .mesh::before {
-    content: ""; position: absolute; width: min(1100px, 130vw); aspect-ratio: 1 / 1;
+    content: ""; position: absolute; width: min(1100px, 120vw); aspect-ratio: 1 / 1;
     left: 50%; top: -18%; transform: translateX(-50%); border-radius: 50%;
     background: radial-gradient(circle at 32% 42%, rgba(37,99,235,0.5), rgba(124,58,237,0.42) 42%, rgba(219,39,119,0.34) 68%, rgba(249,115,22,0.2) 84%, transparent 72%);
     filter: blur(10px);
   }
   .mesh::after {
-    content: ""; position: absolute; width: min(1100px, 130vw); aspect-ratio: 1 / 1;
+    content: ""; position: absolute; width: min(1100px, 120vw); aspect-ratio: 1 / 1;
     left: 50%; top: -18%; transform: translateX(-50%); border-radius: 50%;
     border: 2px solid rgba(244, 114, 182, 0.28);
     -webkit-mask-image: linear-gradient(200deg, transparent 55%, #000 85%);
@@ -356,7 +357,7 @@
     .wrap { width: calc(100% - 2rem); }
     section { padding: 3.5rem 0; }
     .hero { padding-top: 6rem; }
-    h1 { font-size: clamp(1.9rem, 9.5vw, 2.6rem); }
+    h1 { font-size: clamp(1.75rem, 8.8vw, 2.6rem); }
     .name-line { white-space: nowrap; }
     .pill { font-size: 0.8rem; line-height: 1.4; }
     .lead { font-size: 1.02rem; }
@@ -794,7 +795,9 @@
   // ===== Portrait fallback =====
   const portrait = document.getElementById("portrait");
   const portraitImg = document.getElementById("portraitImg");
-  portraitImg.addEventListener("error", () => portrait.classList.add("show-fallback"));
+  const showPortraitFallback = () => portrait.classList.add("show-fallback");
+  portraitImg.addEventListener("error", showPortraitFallback);
+  if (portraitImg.complete && portraitImg.naturalWidth === 0) showPortraitFallback();
 
   // ===== Menú móvil =====
   const menuToggle = document.getElementById("menuToggle");
