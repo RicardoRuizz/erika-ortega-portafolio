@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erika Teresa Ortega Estrada · Copy, UX Writing y Cartón editorial</title>
+<meta name="description" content="Portafolio de Erika Teresa Ortega Estrada: copy SEO, UX writing, relaciones públicas y humor gráfico editorial.">
+<meta property="og:title" content="Erika Teresa Ortega Estrada · Portafolio">
+<meta property="og:description" content="Copy SEO, UX writing, RP y cartón editorial.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#090C14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090C14;
+    --surface: #111625;
+    --surface-2: #161C2E;
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #E8ECF5;
+    --muted: #9AA3B8;
+    --grad-main: linear-gradient(90deg, #10B981, #06B6D4);
+    --grad-alt: linear-gradient(90deg, #8B5CF6, #F43F5E);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --radius: 18px;
+    --display: "Syne", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid #06B6D4; outline-offset: 3px; border-radius: 6px; }
+
+  /* Fondo con manchas de luz */
+  .mesh {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  }
+  .mesh span {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.22;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .mesh span:nth-child(1) { width: 480px; height: 480px; background: #10B981; top: -120px; left: -120px; }
+  .mesh span:nth-child(2) { width: 420px; height: 420px; background: #8B5CF6; top: 40%; right: -140px; animation-delay: -6s; }
+  .mesh span:nth-child(3) { width: 360px; height: 360px; background: #F43F5E; bottom: -120px; left: 30%; opacity: 0.14; animation-delay: -11s; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(40px, 30px) scale(1.08); }
+  }
+
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+  section { padding: clamp(4rem, 9vw, 7rem) 0; }
+
+  /* Barra de progreso */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+    background: var(--grad-main); transform-origin: 0 50%; transform: scaleX(0);
+    z-index: 60;
+  }
+
+  /* Navegación */
+  header.nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(9, 12, 20, 0.6);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+  .logo .dot { background: var(--grad-main); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; position: relative; padding: 0.4rem 0; transition: color 0.3s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%;
+    background: var(--grad-main); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.5s var(--ease);
+  }
+  .nav-links a.active::after { transform: scaleX(1); }
+  .btn-nav {
+    padding: 0.5rem 1.1rem; border-radius: 999px; background: var(--grad-main);
+    color: #04110D !important; font-weight: 600;
+  }
+  .btn-nav::after { display: none !important; }
+  .menu-toggle {
+    display: none; background: none; border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; width: 44px; height: 44px; cursor: pointer; font-size: 1.2rem;
+  }
+
+  /* Botones */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none; font-weight: 600;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.3s;
+    cursor: pointer; border: 0; font-family: inherit; font-size: 0.95rem;
+  }
+  .btn-primary { background: var(--grad-main); color: #04110D; box-shadow: 0 10px 30px -12px rgba(16, 185, 129, 0.6); }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+
+  /* Hero */
+  .hero { display: flex; align-items: center; padding-top: clamp(3rem, 8vw, 5rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .pill {
+    display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px;
+    background: var(--grad-alt); color: #fff; font-size: 0.85rem; font-weight: 500; margin-bottom: 1.4rem;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em;
+  }
+  .lead { margin-top: 1.2rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 36ch; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+  .portrait {
+    position: relative; width: min(340px, 80vw); aspect-ratio: 1 / 1; margin-inline: auto;
+    border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+  }
+  .portrait::before {
+    content: ""; position: absolute; inset: -6px; border-radius: inherit;
+    background: conic-gradient(from 0deg, #10B981, #06B6D4, #8B5CF6, #F43F5E, #10B981);
+    animation: spin 10s linear infinite; z-index: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .portrait img, .portrait .fallback {
+    position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover;
+    border-radius: inherit; background: var(--surface);
+  }
+  .fallback {
+    display: none; align-items: center; justify-content: center; text-align: center;
+    padding: 1rem; color: var(--muted); font-size: 0.9rem; border: 1px dashed rgba(255,255,255,0.2);
+    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(139,92,246,0.15));
+  }
+  .show-fallback .fallback { display: flex; }
+
+  /* Hero: entrada escalonada */
+  .reveal-hero > * { opacity: 0; transform: translateY(18px); animation: rise 0.9s var(--ease) forwards; }
+  .reveal-hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .reveal-hero > *:nth-child(2) { animation-delay: 0.15s; }
+  .reveal-hero > *:nth-child(3) { animation-delay: 0.25s; }
+  .reveal-hero > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero-visual { opacity: 0; animation: rise 1.1s 0.3s var(--ease) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* Encabezados de sección */
+  .section-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -0.015em; margin-bottom: 0.6rem; }
+  .section-sub { color: var(--muted); max-width: 60ch; margin-bottom: 2.6rem; }
+
+  /* Reveal al hacer scroll */
+  .on-scroll { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+  .on-scroll.in { opacity: 1; transform: none; }
+
+  /* Bento: perfil */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .card {
+    position: relative; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 1.6rem; transition: transform 0.5s var(--ease), border-color 0.4s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(6, 182, 212, 0.5); }
+  .card h3 { font-family: var(--display); font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+  .bento .card:first-child { grid-column: span 2; }
+  .profile-lead { font-size: 1.1rem; color: var(--text); margin-bottom: 1.6rem; max-width: 62ch; }
+  .profile-lead { }
+
+  /* Experiencia */
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.4rem; }
+  .filter {
+    min-height: 44px; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+  .filter[aria-pressed="true"] { background: var(--grad-main); color: #04110D; border-color: transparent; font-weight: 600; }
+  .timeline { position: relative; padding-left: 1.6rem; }
+  .timeline::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: var(--grad-main); transform-origin: top; transform: scaleY(0);
+    transition: transform 1.6s var(--ease);
+  }
+  .timeline.drawn::before { transform: scaleY(1); }
+  .job { position: relative; margin-bottom: 1.8rem; padding: 1.2rem 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+  .job::before {
+    content: ""; position: absolute; left: calc(-1.6rem - 6px); top: 1.7rem; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--bg); border: 2px solid #10B981;
+  }
+  .job.hidden { display: none; }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; align-items: baseline; }
+  .job h3 { font-family: var(--display); font-size: 1.1rem; }
+  .job .org { color: #6EE7B7; font-size: 0.9rem; }
+  .job time { color: var(--muted); font-size: 0.85rem; }
+  .job ul { margin-top: 0.7rem; padding-left: 1.1rem; color: var(--muted); font-size: 0.95rem; }
+  .job li + li { margin-top: 0.25rem; }
+  .job a.jump { display: inline-block; margin-top: 0.6rem; color: #67E8F9; font-size: 0.9rem; text-decoration: none; }
+  .job a.jump:hover { text-decoration: underline; }
+
+  /* Cartonista */
+  .cartoon-section { background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.06), transparent); }
+  .carousel-wrap {
+    position: relative; border-radius: 24px; padding: 1px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.5), rgba(139,92,246,0.5));
+  }
+  .carousel-inner { background: var(--surface); border-radius: 23px; padding: 1.4rem; }
+  .track {
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; padding: 0.4rem 0 1rem; overscroll-behavior-x: contain;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .slide {
+    flex: 0 0 min(72%, 560px); scroll-snap-align: center; border-radius: 16px;
+    overflow: hidden; background: var(--surface-2); border: 0; padding: 0; cursor: zoom-in;
+    aspect-ratio: 4 / 3; position: relative; transition: transform 0.5s var(--ease), opacity 0.5s;
+    opacity: 0.55;
+  }
+  .slide.current { opacity: 1; }
+  .slide img, .slide .fallback { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .slide .fallback { display: none; border-radius: 0; font-family: var(--display); font-size: 1.1rem; color: var(--text); }
+  .slide.show-fallback .fallback { display: flex; }
+  .slide img.hide { display: none; }
+  .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+  .arrows { display: flex; gap: 0.6rem; }
+  .arrow {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+    background: transparent; color: var(--text); cursor: pointer; font-size: 1.1rem;
+    transition: border-color 0.3s, transform 0.3s var(--ease);
+  }
+  .arrow:hover { border-color: #06B6D4; transform: scale(1.06); }
+  .dots { display: flex; gap: 0.4rem; }
+  .dot-btn { width: 44px; height: 44px; background: none; border: 0; cursor: pointer; display: grid; place-items: center; }
+  .dot-btn::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); opacity: 0.5; transition: all 0.4s var(--ease); }
+  .dot-btn[aria-current="true"]::before { background: var(--grad-main); opacity: 1; width: 24px; border-radius: 999px; }
+  .counter { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+  .carousel-hint { color: var(--muted); font-size: 0.85rem; margin-top: 0.6rem; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(4, 6, 12, 0.92); display: none;
+    align-items: center; justify-content: center; padding: 1.5rem; z-index: 100; flex-direction: column; gap: 1rem;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox figure { max-width: min(960px, 100%); text-align: center; }
+  .lightbox img, .lightbox .fallback-big {
+    max-height: 72vh; width: auto; margin-inline: auto; border-radius: 12px; object-fit: contain;
+  }
+  .lightbox .fallback-big {
+    display: none; width: min(640px, 90vw); height: 440px; align-items: center; justify-content: center;
+    background: var(--surface); border: 1px dashed rgba(255,255,255,0.2); color: var(--text); font-family: var(--display); font-size: 1.4rem;
+  }
+  .lightbox figcaption { margin-top: 0.8rem; color: var(--muted); font-size: 0.95rem; }
+  .lightbox .close {
+    position: absolute; top: 1rem; right: 1rem; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer;
+  }
+
+  /* Herramientas */
+  .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; list-style: none; }
+  .chips li {
+    padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--surface-2);
+    border: 1px solid var(--line); color: var(--text); font-size: 0.85rem;
+  }
+  .cert { margin-top: 0.5rem; }
+  .cert li { list-style: none; color: var(--muted); font-size: 0.93rem; margin-bottom: 0.7rem; }
+  .cert strong { color: var(--text); font-weight: 600; display: block; }
+
+  /* Contacto */
+  .contact-card {
+    text-align: center; padding: clamp(2rem, 5vw, 3.4rem);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+    position: relative; overflow: hidden;
+  }
+  .contact-card::before {
+    content: ""; position: absolute; inset: 0; opacity: 0.12; pointer-events: none;
+    background: var(--grad-alt);
+  }
+  .contact-card > * { position: relative; }
+  .contact-card h2 { font-family: var(--display); font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 1.6rem; }
+  .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+  .copy-btn { font-family: inherit; }
+  .toast {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translate(-50%, 20px); opacity: 0;
+    background: var(--surface-2); border: 1px solid var(--line); padding: 0.7rem 1.2rem; border-radius: 999px;
+    transition: all 0.4s var(--ease); pointer-events: none; font-size: 0.92rem; z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.88rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .lead { margin-inline: auto; }
+    .hero-ctas { justify-content: center; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento .card:first-child { grid-column: span 2; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .tools-grid > :last-child { grid-column: span 2; }
+  }
+  @media (max-width: 720px) {
+    .nav-links {
+      position: fixed; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch;
+      background: rgba(9, 12, 20, 0.96); padding: 1rem 1.25rem 1.5rem; gap: 0.2rem;
+      border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; pointer-events: none;
+      transition: all 0.4s var(--ease);
+    }
+    .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+    .nav-links a { display: flex; align-items: center; min-height: 44px; }
+    .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    .bento, .tools-grid { grid-template-columns: 1fr; }
+    .bento .card:first-child, .tools-grid > :last-child { grid-column: auto; }
+    .slide { flex-basis: 84%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .on-scroll, .reveal-hero > *, .hero-visual { opacity: 1; transform: none; }
+    .timeline::before { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+
+<main>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="wrap">
+      <div class="reveal-hero">
+        <span class="pill">Copy SEO · UX Writing · RP · Cartonista</span>
+        <h1>Erika Teresa Ortega Estrada</h1>
+        <p class="lead">Estrategia, claridad y creatividad para contenidos que conectan, informan o venden.</p>
+        <div class="hero-ctas">
+          <a href="#cartonista" class="btn btn-primary">Ver cartones</a>
+          <a href="https://bit.ly/3ZOz5N7" class="btn btn-ghost" target="_blank" rel="noopener">Portafolio editorial</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait" id="portrait">
+          <img src="./assets/img/erika-perfil.webp" width="340" height="340" alt="Retrato de Erika Teresa Ortega Estrada" fetchpriority="high" id="portraitImg">
+          <div class="fallback">Coloca erika-perfil.webp en assets/img/</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="perfil">
+    <div class="wrap">
+      <h2 class="section-title on-scroll">Perfil</h2>
+      <p class="section-sub on-scroll">Enfoque en marcas B2B y B2C.</p>
+      <p class="profile-lead on-scroll">Redactora creativa con experiencia en agencias de marketing digital, medios y proyectos editoriales. Trabaja en campañas de emailing, contenidos SEO, UX, materiales para medios, redes sociales y relaciones públicas como agente libre.</p>
+      <div class="bento">
+        <article class="card on-scroll">
+          <h3>Medios y editorial</h3>
+          <p>Cobertura metropolitana, redacción web y humor gráfico.</p>
+        </article>
+        <article class="card on-scroll">
+          <h3>Agencias y digital</h3>
+          <p>Copy creativo, SEO, UX y campañas multicanal.</p>
+        </article>
+        <article class="card on-scroll">
+          <h3>RP deportivas</h3>
+          <p>Difusión con medios, líderes de opinión e influencers en fútbol de Segunda División.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <div class="wrap">
+      <h2 class="section-title on-scroll">Experiencia</h2>
+      <p class="section-sub on-scroll">Trayectoria desde monitoreo de medios hasta copy para agencias y redacción web.</p>
+
+      <div class="filters" role="group" aria-label="Filtrar experiencia">
+        <button class="filter" aria-pressed="true" data-filter="all">Todos</button>
+        <button class="filter" aria-pressed="false" data-filter="editorial">Editorial y RP</button>
+        <button class="filter" aria-pressed="false" data-filter="agencia">Agencias digitales</button>
+        <button class="filter" aria-pressed="false" data-filter="monitoreo">Monitoreo</button>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <article class="job" data-cat="editorial">
+          <div class="job-head">
+            <div><h3>Redactora web</h3><span class="org">La Prensa OEM</span></div>
+            <time>Ago 2025 – Jul 2026</time>
+          </div>
+          <ul>
+            <li>Corrección de estilo de notas enviadas por reporteros y publicación en el portal.</li>
+            <li>Investigación, redacción y publicación de temas metropolitanos.</li>
+            <li>Gestión de entrevistas, cobertura de eventos y SEO editorial.</li>
+          </ul>
+          <a class="jump" href="#cartonista">Rol de cartonista: ver galería ↓</a>
+        </article>
+
+        <article class="job" data-cat="editorial">
+          <div class="job-head">
+            <div><h3>Agente libre (RP)</h3><span class="org">Independiente</span></div>
+            <time>2025 – Actual</time>
+          </div>
+          <ul>
+            <li>Difusión de información en medios, líderes de opinión e influencers, con equipos de fútbol de Segunda División.</li>
+          </ul>
+        </article>
+
+        <article class="job" data-cat="agencia">
+          <div class="job-head">
+            <div><h3>Copy creativa Sr. (freelancer)</h3><span class="org">Selva by Aleph · Agencia de marketing digital</span></div>
+            <time>2024 – 2025</time>
+          </div>
+          <ul>
+            <li>Cuentas: Elektra y Banco Azteca.</li>
+            <li>Redacción de parrillas para SMS y WhatsApp.</li>
+            <li>Emailing (nurturing), proofreading y control de calidad ortotipográfica.</li>
+          </ul>
+        </article>
+
+        <article class="job" data-cat="agencia">
+          <div class="job-head">
+            <div><h3>Freelancer</h3><span class="org">Search Initiative · Agencia de marketing digital</span></div>
+            <time>2024</time>
+          </div>
+          <ul>
+            <li>Proyecto alterno como blogger de iGaming en España.</li>
+          </ul>
+        </article>
+
+        <article class="job" data-cat="agencia">
+          <div class="job-head">
+            <div><h3>Content writer / Copy creativa Sr.</h3><span class="org">SUBE · Agencia de marketing digital</span></div>
+            <time>May 2023 – Sep 2024</time>
+          </div>
+          <ul>
+            <li>Estrategia de contenidos multicanal: blogs, landings y copies para Meta y Google Ads.</li>
+            <li>Parrillas de redes sociales, community management y benchmarking.</li>
+            <li>Coordinación con diseñadores y planners; análisis de brief y reportes.</li>
+          </ul>
+        </article>
+
+        <article class="job" data-cat="agencia">
+          <div class="job-head">
+            <div><h3>Content writer / Copy creativa Jr.</h3><span class="org">Keeglab · Agencia de marketing digital</span></div>
+            <time>2023</time>
+          </div>
+          <ul>
+            <li>Curación de contenidos, inbound y outbound marketing, keyword research y generación de leads.</li>
+            <li>Emailing, blogging y generación de parrillas para redes sociales.</li>
+          </ul>
+        </article>
+
+        <article class="job" data-cat="agencia">
+          <div class="job-head">
+            <div><h3>Blogger freelancer</h3><span class="org">NorthCreative · Agencia creativa</span></div>
+            <time>2022 – 2024</time>
+          </div>
+          <ul>
+            <li>Proposición de temas y notas para newsletter.</li>
+            <li>Metadata, proofreading e inbound marketing.</li>
+          </ul>
+        </article>
+
+        <article class="job" data-cat="monitoreo">
+          <div class="job-head">
+            <div><h3>Monitorista-redactor de radio y TV</h3><span class="org">Intélite · Agencia de monitoreo</span></div>
+            <time>2017 – 2019</time>
+          </div>
+          <ul>
+            <li>Monitoreo de noticiarios en radio (AM y FM) y TV (abierta y por cable).</li>
+            <li>Programas unitarios y miscelánea o revista.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTONISTA -->
+  <section id="cartonista" class="cartoon-section">
+    <div class="wrap">
+      <h2 class="section-title on-scroll">Cartón editorial</h2>
+      <p class="section-sub on-scroll">Humor gráfico y mirada crítica desde la redacción.</p>
+
+      <div class="carousel-wrap on-scroll" id="carousel">
+        <div class="carousel-inner">
+          <div class="track" id="track" tabindex="0" aria-label="Galería de cartones. Usa las flechas del teclado para navegar.">
+            <!-- Se llena con JS desde el arreglo cartones -->
+          </div>
+          <div class="carousel-controls">
+            <div class="arrows">
+              <button class="arrow" id="prev" aria-label="Cartón anterior">←</button>
+              <button class="arrow" id="next" aria-label="Cartón siguiente">→</button>
+            </div>
+            <div class="dots" id="dots"></div>
+            <span class="counter" id="counter" aria-live="polite">01 / 05</span>
+          </div>
+        </div>
+      </div>
+      <p class="carousel-hint">Haz clic en un cartón para verlo en grande.</p>
+    </div>
+  </section>
+
+  <!-- FORMACIÓN -->
+  <section id="formacion">
+    <div class="wrap">
+      <h2 class="section-title on-scroll">Formación</h2>
+      <p class="section-sub on-scroll">Formación académica y certificaciones profesionales.</p>
+      <div class="bento">
+        <article class="card on-scroll">
+          <h3>Licenciatura en Ciencias de la Comunicación</h3>
+          <p>Universidad del Distrito Federal, Santa María · 2013 – 2016</p>
+        </article>
+        <article class="card on-scroll">
+          <h3>Herramientas</h3>
+          <ul class="chips">
+            <li>IA</li><li>WordPress</li><li>Slack</li><li>ClickUp</li><li>Asana</li>
+            <li>Canva</li><li>Google Suite</li><li>MS Suite</li><li>Mac</li>
+          </ul>
+        </article>
+        <article class="card on-scroll">
+          <h3>Certificaciones</h3>
+          <ul class="cert">
+            <li><strong>Fundamentals of Digital Marketing</strong>Microsoft</li>
+            <li><strong>Inbound (nuevo)</strong>HubSpot Academy</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="wrap">
+      <div class="contact-card on-scroll">
+        <h2>¿Hablamos de tu próximo contenido o proyecto editorial?</h2>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:eestradacopy@gmail.com">Escribir correo</a>
+          <button class="btn btn-ghost copy-btn" id="copyEmail" type="button">Copiar correo</button>
+          <a class="btn btn-ghost" href="https://bit.ly/3ZOz5N7" target="_blank" rel="noopener">Portafolio editorial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> · Copy SEO, UX Writing, RP y cartón editorial</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del cartón">
+  <button class="close" id="closeLb" aria-label="Cerrar">×</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <div class="fallback-big" id="lbFallback"></div>
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+</div>
+
+<script>
+  // ===== Datos del carrusel: edita este arreglo para cambiar los cartones =====
+  const cartones = [
+    { src: "./assets/img/carton-01.webp", alt: "Cartón editorial 01", titulo: "Cartón 01 — Título por agregar", contexto: "Medio y fecha por agregar" },
+    { src: "./assets/img/carton-02.webp", alt: "Cartón editorial 02", titulo: "Cartón 02 — Título por agregar", contexto: "Medio y fecha por agregar" },
+    { src: "./assets/img/carton-03.webp", alt: "Cartón editorial 03", titulo: "Cartón 03 — Título por agregar", contexto: "Medio y fecha por agregar" },
+    { src: "./assets/img/carton-04.webp", alt: "Cartón editorial 04", titulo: "Cartón 04 — Título por agregar", contexto: "Medio y fecha por agregar" },
+    { src: "./assets/img/carton-05.webp", alt: "Cartón editorial 05", titulo: "Cartón 05 — Título por agregar", contexto: "Medio y fecha por agregar" }
+  ];
+
+  // Muestra un bloque de respaldo si una imagen aún no existe
+  function withFallback(img, fallbackEl, parent) {
+    img.addEventListener("error", () => {
+      img.classList.add("hide");
+      parent.classList.add("show-fallback");
+      fallbackEl.textContent = img.alt;
+    });
+  }
+
+  // ===== Carrusel =====
+  const track = document.getElementById("track");
+  const dotsWrap = document.getElementById("dots");
+  const counter = document.getElementById("counter");
+  let index = 0;
+  let autoTimer = null;
+
+  cartones.forEach((c, i) => {
+    const slide = document.createElement("button");
+    slide.className = "slide";
+    slide.type = "button";
+    slide.setAttribute("aria-label", `Ver ${c.titulo} en grande`);
+    slide.innerHTML = `<img src="${c.src}" alt="${c.alt}" width="800" height="600" loading="lazy"><div class="fallback">${c.titulo}</div>`;
+    const img = slide.querySelector("img");
+    withFallback(img, slide.querySelector(".fallback"), slide);
+    slide.addEventListener("click", () => openLightbox(i));
+    track.appendChild(slide);
+
+    const dot = document.createElement("button");
+    dot.className = "dot-btn";
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Ir al cartón ${i + 1}`);
+    dot.addEventListener("click", () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  const slides = [...track.children];
+  const dots = [...dotsWrap.children];
+
+  function goTo(i) {
+    index = (i + cartones.length) % cartones.length;
+    const s = slides[index];
+    const offset = s.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    track.scrollTo({
+      left: offset - (track.clientWidth - s.offsetWidth) / 2,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+    update();
+  }
+
+  function update() {
+    slides.forEach((s, i) => s.classList.toggle("current", i === index));
+    dots.forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
+    counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(cartones.length).padStart(2, "0")}`;
+  }
+
+  document.getElementById("prev").addEventListener("click", () => { goTo(index - 1); pauseAuto(); });
+  document.getElementById("next").addEventListener("click", () => { goTo(index + 1); pauseAuto(); });
+
+  // Teclado: flechas izquierda y derecha cuando el carrusel tiene el foco
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { goTo(index + 1); pauseAuto(); }
+    if (e.key === "ArrowLeft") { goTo(index - 1); pauseAuto(); }
+  });
+
+  // Detecta el cartón visible al deslizar con el dedo o la rueda
+  let scrollTimer;
+  track.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const trackRect = track.getBoundingClientRect();
+      const center = trackRect.left + trackRect.width / 2;
+      let best = 0, dist = Infinity;
+      slides.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - center);
+        if (d < dist) { dist = d; best = i; }
+      });
+      if (best !== index) { index = best; update(); }
+    }, 80);
+  }, { passive: true });
+
+  // Autoplay suave: se detiene al interactuar o al pasar el cursor
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function startAuto() {
+    if (reduceMotion) return;
+    autoTimer = setInterval(() => goTo(index + 1), 6000);
+  }
+  function pauseAuto() { clearInterval(autoTimer); autoTimer = null; }
+  const carousel = document.getElementById("carousel");
+  carousel.addEventListener("mouseenter", pauseAuto);
+  carousel.addEventListener("focusin", pauseAuto);
+  carousel.addEventListener("touchstart", pauseAuto, { passive: true });
+
+  update();
+  startAuto();
+
+  // ===== Lightbox =====
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbFallback = document.getElementById("lbFallback");
+  const lbCaption = document.getElementById("lbCaption");
+  let lastFocus = null;
+
+  function openLightbox(i) {
+    const c = cartones[i];
+    lastFocus = document.activeElement;
+    lbImg.src = c.src;
+    lbImg.alt = c.alt;
+    lbImg.style.display = "";
+    lbFallback.style.display = "none";
+    lbFallback.textContent = c.titulo;
+    lbImg.onerror = () => { lbImg.style.display = "none"; lbFallback.style.display = "flex"; };
+    lbCaption.textContent = `${c.titulo} · ${c.contexto}`;
+    lb.classList.add("open");
+    document.getElementById("closeLb").focus();
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById("closeLb").addEventListener("click", closeLightbox);
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  // ===== Portrait fallback =====
+  const portrait = document.getElementById("portrait");
+  const portraitImg = document.getElementById("portraitImg");
+  portraitImg.addEventListener("error", () => portrait.classList.add("show-fallback"));
+
+  // ===== Progreso de lectura =====
+  const progress = document.getElementById("progress");
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ===== Reveal al hacer scroll =====
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+        if (e.target.classList.contains("timeline")) e.target.classList.add("drawn");
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".on-scroll").forEach((el) => io.observe(el));
+
+  // Línea de tiempo que se dibuja al entrar
+  const timeline = document.getElementById("timeline");
+  timeline.classList.add("on-scroll");
+  io.observe(timeline);
+
+  // ===== Filtros de experiencia =====
+  document.querySelectorAll(".filter").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".filter").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      document.querySelectorAll(".job").forEach((job) => {
+        const show = f === "all" || job.dataset.cat === f;
+        job.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  // ===== Copiar correo =====
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+  document.getElementById("copyEmail").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("eestradacopy@gmail.com");
+      showToast("Correo copiado");
+    } catch {
+      showToast("No se pudo copiar. Escribe: eestradacopy@gmail.com");
+    }
+  });
+
+  // ===== Año dinámico =====
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
