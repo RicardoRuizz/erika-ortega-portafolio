@@ -232,18 +232,19 @@ h1 {
 }
 .carousel-inner { background: var(--surface); border-radius: 23px; padding: 1.4rem; }
 .track {
-  display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; padding: 0.4rem 0 1rem; overscroll-behavior-x: contain;
+  display: flex; align-items: flex-start; gap: 1rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  scrollbar-width: none; padding: 0.4rem 0 1rem; overscroll-behavior-x: contain; transition: height 0.5s var(--ease);
 }
 .track::-webkit-scrollbar { display: none; }
 .slide {
   flex: 0 0 min(72%, 560px); scroll-snap-align: center; border-radius: 16px;
   overflow: hidden; background: var(--surface-2); border: 0; padding: 0; cursor: zoom-in;
-  aspect-ratio: 4 / 3; position: relative; transition: transform 0.5s var(--ease), opacity 0.5s;
+  position: relative; transition: transform 0.5s var(--ease), opacity 0.5s;
   opacity: 0.55;
 }
 .slide.current { opacity: 1; }
-.slide img, .slide .fallback { width: 100%; height: 100%; object-fit: contain; display: block; }
+.slide img { width: 100%; height: auto; display: block; }
+.slide .fallback { width: 100%; min-height: 240px; }
 .slide .fallback { display: none; border-radius: 0; font-family: var(--display); font-size: 1.1rem; color: var(--text); }
 .slide.show-fallback .fallback { display: flex; }
 .portrait.show-fallback img { display: none; }

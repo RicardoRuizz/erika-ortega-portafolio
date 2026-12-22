@@ -312,8 +312,9 @@
     slide.className = "slide";
     slide.type = "button";
     slide.setAttribute("aria-label", `Ver cartón ${i + 1} en grande`);
-    slide.innerHTML = `<img src="${c.src}" alt="${c.alt}" width="800" height="600" loading="lazy"><div class="fallback"></div>`;
+    slide.innerHTML = `<img src="${c.src}" alt="${c.alt}" loading="lazy"><div class="fallback"></div>`;
     const img = slide.querySelector("img");
+    img.addEventListener("load", () => { if (i === index) syncTrackHeight(); });
     withFallback(img, slide.querySelector(".fallback"), slide);
     slide.addEventListener("click", () => openLightbox(i));
     track.appendChild(slide);
@@ -340,7 +341,16 @@
     update();
   }
 
+  function syncTrackHeight() {
+    const s = slides[index];
+    if (!s) return;
+    const pad = parseFloat(getComputedStyle(track).paddingTop) + parseFloat(getComputedStyle(track).paddingBottom);
+    track.style.height = (s.offsetHeight + pad) + "px";
+  }
+  window.addEventListener("resize", syncTrackHeight);
+
   function update() {
+    syncTrackHeight();
     slides.forEach((s, i) => s.classList.toggle("current", i === index));
     dots.forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
     counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(cartones.length).padStart(2, "0")}`;
