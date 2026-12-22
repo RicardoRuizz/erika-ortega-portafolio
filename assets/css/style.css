@@ -218,7 +218,7 @@ h1 {
   #perfil .bento .card.panel-active { flex-grow: 3.4; border-color: rgba(236, 72, 153, 0.55);
     background: linear-gradient(150deg, rgba(37,99,235,0.16), rgba(124,58,237,0.16) 55%, rgba(219,39,119,0.14)), var(--surface); }
   #perfil .bento .card p { opacity: 0; transform: translateY(12px); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); max-width: 44ch; }
-  #perfil #perfil .bento .card.panel-active p { opacity: 1; transform: none; }
+  #perfil .bento .card.panel-active p { opacity: 1; transform: none; }
   #perfil .bento .card:not(.panel-active) h3 { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; margin: 0; font-size: 0.95rem; }
   #perfil .bento .card:hover { transform: none; }
 }
