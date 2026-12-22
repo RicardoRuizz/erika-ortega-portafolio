@@ -257,8 +257,8 @@ h1 {
   transition: border-color 0.3s, transform 0.3s var(--ease);
 }
 .arrow:hover { border-color: #EC4899; transform: scale(1.06); }
-.dots { display: flex; gap: 0.4rem; }
-.dot-btn { width: 44px; height: 44px; background: none; border: 0; cursor: pointer; display: grid; place-items: center; }
+.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem; max-width: 100%; }
+.dot-btn { width: 32px; height: 44px; background: none; border: 0; cursor: pointer; display: grid; place-items: center; }
 .dot-btn::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); opacity: 0.5; transition: all 0.4s var(--ease); }
 .dot-btn[aria-current="true"]::before { background: var(--grad-main); opacity: 1; width: 24px; border-radius: 999px; }
 .counter { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
@@ -380,8 +380,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .job-head { flex-direction: column; gap: 0.15rem; }
   .carousel-inner { padding: 0.9rem; }
   .slide { flex-basis: 88%; }
-  .carousel-controls { justify-content: center; gap: 0.4rem 0.8rem; }
-  .dot-btn { width: 36px; }
+  .carousel-controls {
+    display: grid; grid-template-columns: 1fr auto; align-items: center;
+    grid-template-areas: "arrows counter" "dots dots"; gap: 0.2rem 0.6rem;
+  }
+  .carousel-controls .arrows { grid-area: arrows; }
+  .carousel-controls .dots { grid-area: dots; min-width: 0; }
+  .carousel-controls .counter { grid-area: counter; white-space: nowrap; }
+  .dot-btn { width: 24px; height: 36px; }
   .contact-links .btn { flex: 1 1 100%; overflow-wrap: anywhere; }
   .lightbox { padding: 1rem; }
   .lightbox .fallback-big { height: 60vh; }
@@ -391,7 +397,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .logo { font-size: 1.05rem; }
   .slide { flex-basis: 92%; }
   .arrow { width: 40px; height: 40px; }
-  .counter { width: 100%; text-align: center; order: 3; }
+  .dot-btn { width: 20px; }
+  .carousel-controls { gap: 0.4rem 0.35rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
