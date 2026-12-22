@@ -323,7 +323,8 @@
 
   /* Responsive */
   @media (max-width: 900px) {
-    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); text-align: center; }
+    .hero .wrap > * { min-width: 0; }
     .lead { margin-inline: auto; }
     .hero-ctas { justify-content: center; }
     .bento { grid-template-columns: 1fr 1fr; }
@@ -357,9 +358,9 @@
     .wrap { width: calc(100% - 2rem); }
     section { padding: 3.5rem 0; }
     .hero { padding-top: 6rem; }
-    h1 { font-size: clamp(1.75rem, 8.8vw, 2.6rem); }
+    h1 { font-size: clamp(1.55rem, 7.6vw, 2.6rem); }
     .name-line { white-space: nowrap; }
-    .pill { font-size: 0.8rem; line-height: 1.4; }
+    .pill { font-size: 0.8rem; line-height: 1.45; max-width: 100%; text-align: center; border-radius: 18px; padding: 0.45rem 0.9rem; }
     .lead { font-size: 1.02rem; }
     .hero-ctas { width: 100%; }
     .hero-ctas .btn { flex: 1 1 100%; width: 100%; }
