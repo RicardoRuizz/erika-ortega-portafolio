@@ -299,7 +299,11 @@ h1 {
   position: fixed; inset: 0; background: rgba(5, 7, 20, 0.94); display: none;
   align-items: center; justify-content: center; padding: 1.5rem; z-index: 100; flex-direction: column; gap: 1rem;
 }
-.lightbox.open { display: flex; }
+.lightbox.open { display: flex; animation: lbFade 0.25s ease both; }
+.lightbox.open figure { animation: lbZoom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lbZoom { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .lightbox.open, .lightbox.open figure { animation: none; } }
 .lightbox figure { max-width: min(960px, 100%); text-align: center; }
 .lightbox img, .lightbox .fallback-big {
   max-height: 72vh; width: auto; margin-inline: auto; border-radius: 12px; object-fit: contain;
