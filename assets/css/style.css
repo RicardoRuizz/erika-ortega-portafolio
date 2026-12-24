@@ -318,6 +318,20 @@ h1 {
   border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer;
 }
 
+.lightbox .lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 2rem; line-height: 1;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2;
+}
+.lightbox .lb-prev { left: 1rem; }
+.lightbox .lb-next { right: 1rem; }
+.lightbox .lb-nav:hover { border-color: rgba(236, 72, 153, 0.7); }
+@media (max-width: 720px) {
+  .lightbox .lb-nav { width: 44px; height: 44px; font-size: 1.6rem; }
+  .lightbox .lb-prev { left: 0.5rem; }
+  .lightbox .lb-next { right: 0.5rem; }
+}
+
 /* Herramientas */
 .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; list-style: none; }
