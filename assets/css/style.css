@@ -230,7 +230,7 @@ h1 {
   background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; font-size: 0.9rem;
   transition: all 0.3s;
 }
-.filter[aria-pressed="true"] { background: var(--grad-main); background-clip: border-box; color: #FFFFFF; border-color: transparent; font-weight: 600; overflow: hidden; }
+.filter[aria-pressed="true"] { background: var(--grad-main); color: #FFFFFF; border: 0; padding: calc(0.45rem + 1px) calc(1rem + 1px); font-weight: 600; }
 .timeline { position: relative; padding-left: 1.6rem; }
 .timeline::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
