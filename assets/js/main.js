@@ -88,7 +88,7 @@
       syncTrackHeight();
       slides.forEach((s, i) => s.classList.toggle("current", i === index));
       dots.forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
-      counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(cartones.length).padStart(2, "0")}`;
+      counter.textContent = `${String(index + 1).padStart(2, "0")}/${String(cartones.length).padStart(2, "0")}`;
     }
 
     document.getElementById("prev").addEventListener("click", () => { goTo(index - 1); pauseAuto(); });
